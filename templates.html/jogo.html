@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Jogo da Forca</title>
+</head>
+<body>
+    <h1>Jogo da Forca</h1>
+    <p>Palavra: {{ display }}</p>
+    <p>Erros: {{ erros }} / 6</p>
+    <p>Letras já tentadas: {{ tentadas }}</p>
+    <p>{{ mensagem }}</p>
+
+    {% if vitoria %}
+        <h2>Você venceu! A palavra era "{{ palavra }}".</h2>
+        <a href="{{ url_for('novo_jogo') }}">Jogar novamente</a>
+    {% elif derrota %}
+        <h2>Você perdeu! A palavra era "{{ palavra }}".</h2>
+        <a href="{{ url_for('novo_jogo') }}">Jogar novamente</a>
+    {% else %}
+        <form method="post">
+            <label for="tentativa">Digite uma letra ou palavra:</label>
+            <input type="text" name="tentativa" required>
+            <button type="submit">Enviar</button>
+        </form>
+    {% endif %}
+</body>
+</html>
